@@ -1,0 +1,23 @@
+# Konfigurasi database dan password
+/config.php
+/config.local.php
+/.env
+/.env.*
+!.env.example
+
+# Database lokal
+*.sqlite
+*.sqlite3
+*.db
+
+# Backup database
+/backups/
+/database/backups/
+
+# File sistem
+.DS_Store
+Thumbs.db
+
+# Konfigurasi SMTP dan script seed
+/smtp_config.php
+/seed.php

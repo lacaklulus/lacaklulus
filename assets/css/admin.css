@@ -1,0 +1,511 @@
+
+/* ==========================================
+   LACAKLULUS - DASHBOARD ADMIN BKK
+   TEMA KUNING
+========================================== */
+
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #f8f9fa;
+    color: #202124;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+}
+
+/* NAVBAR KUNING */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 65px;
+    padding: 1rem 2rem;
+    background-color: #fbbc04;
+    color: #202124;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    flex-grow: 1;
+    color: #202124;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar .user-info span {
+    color: #202124;
+}
+
+.hamburger {
+    display: none;
+    margin-right: 1rem;
+    color: #202124;
+    font-size: 1.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* TOMBOL KELUAR */
+.navbar .user-info a.btn-outline {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid #202124;
+    border-radius: 4px;
+    background-color: #202124;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.navbar .user-info a.btn-outline:hover {
+    background-color: #ffffff;
+    color: #202124;
+}
+
+/* LAYOUT */
+.container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: relative;
+    z-index: 1000;
+    align-self: start;
+    height: fit-content;
+    padding: 1.5rem 0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+}
+
+.menu-item {
+    display: block;
+    margin-bottom: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    border-left: 4px solid transparent;
+    background-color: transparent;
+    color: #202124;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+    background-color: #fff8e1;
+    border-left-color: #e3a800;
+    color: #795700;
+}
+
+/* PERPINDAHAN TAB */
+.tab-content {
+    display: none;
+    width: 100%;
+}
+
+#tab-antrean:checked ~ .main-content #antrean,
+#tab-cari:checked ~ .main-content #cari,
+#tab-statistik:checked ~ .main-content #statistik,
+#tab-cetak:checked ~ .main-content #cetak {
+    display: block;
+}
+
+#tab-antrean:checked ~ .sidebar .menu-antrean,
+#tab-cari:checked ~ .sidebar .menu-cari,
+#tab-statistik:checked ~ .sidebar .menu-statistik,
+#tab-cetak:checked ~ .sidebar .menu-cetak {
+    background-color: #fff8e1;
+    border-left-color: #e3a800;
+    color: #795700;
+    font-weight: 600;
+}
+
+/* KARTU */
+.card {
+    margin-bottom: 2rem;
+    padding: 2rem;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    margin: 0 0 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eeeeee;
+    color: #202124;
+    font-size: 1.4rem;
+}
+
+/* TABEL */
+.table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 1rem;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #fff8e1;
+    color: #614a00;
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background-color: #fffdf5;
+}
+
+/* BADGE STATUS */
+.badge {
+    display: inline-block;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.bg-warning {
+    background-color: #fef7e0;
+    color: #b06000;
+}
+
+.bg-success {
+    background-color: #e6f4ea;
+    color: #137333;
+}
+
+/* TOMBOL UMUM KUNING */
+.btn {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #fbbc04;
+    color: #202124;
+    font-family: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #e3a800;
+}
+
+.btn-sm {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.85rem;
+}
+
+/* TOMBOL CARI DAN LAPORAN */
+.btn.btn-primary {
+    background-color: #fbbc04;
+    color: #202124;
+}
+
+.btn.btn-primary:hover {
+    background-color: #e3a800;
+}
+
+/* TOMBOL SETUJUI HIJAU */
+.btn.btn-success {
+    background-color: #34a853;
+    color: #ffffff;
+}
+
+.btn.btn-success:hover {
+    background-color: #218838;
+}
+
+/* TOMBOL TOLAK MERAH */
+.btn.btn-danger {
+    background-color: #ea4335;
+    color: #ffffff;
+}
+
+.btn.btn-danger:hover {
+    background-color: #c5221f;
+}
+
+/* FILTER DAN FORMULIR */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background-color: #fffaf0;
+}
+
+.filter-bar input[type="text"] {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.filter-bar select {
+    flex: 1 1 150px;
+    min-width: 0;
+}
+
+select,
+input[type="text"],
+textarea {
+    padding: 0.6rem;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #202124;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+select,
+input[type="text"] {
+    width: 100%;
+}
+
+select:focus,
+input[type="text"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: #e3a800;
+    box-shadow: 0 0 0 2px #fff3c4;
+}
+
+/* MODAL PENOLAKAN */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background-color: rgba(0,0,0,0.55);
+}
+
+.modal-content {
+    width: 500px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 2rem;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+}
+
+.modal-content textarea {
+    width: 100%;
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* MENAMPILKAN MODAL TOLAK */
+#modal-reject:checked ~ .modal {
+    display: flex;
+}
+
+/* STATISTIK */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    padding: 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+/* KOP LAPORAN */
+.kop-surat {
+    display: none;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #000000;
+    text-align: center;
+}
+
+.kop-surat h2,
+.kop-surat h3,
+.kop-surat p {
+    margin: 0;
+    color: #000000;
+}
+
+/* OVERLAY SIDEBAR MOBILE */
+.sidebar-overlay {
+    display: none;
+}
+
+#sidebar-toggle:checked ~ .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* RESPONSIF MOBILE */
+@media (max-width: 767px) {
+    .navbar {
+        min-height: 60px;
+        padding: 1rem;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .user-info span {
+        display: none;
+    }
+
+    .container {
+        display: block;
+        margin: 1rem auto;
+        padding: 0 0.5rem;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 250px;
+        height: calc(100vh - 60px);
+        overflow-y: auto;
+        padding-top: 1rem;
+        border-radius: 0;
+        box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+    }
+
+    #sidebar-toggle:checked ~ .container .sidebar {
+        left: 0;
+    }
+
+    .main-content {
+        margin-top: 1rem;
+    }
+
+    .card {
+        padding: 1.5rem 1rem;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-bar input,
+    .filter-bar select,
+    .filter-bar button {
+        width: 100%;
+        flex: 0 1 auto;
+    }
+}
+
+/* CETAK LAPORAN */
+@media print {
+    @page {
+        margin: 12mm;
+    }
+
+    body {
+        background-color: #ffffff;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #cetak,
+    #cetak * {
+        visibility: visible;
+    }
+
+    #cetak {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        background-color: #ffffff;
+        box-shadow: none;
+    }
+
+    .kop-surat {
+        display: block;
+    }
+
+    .navbar,
+    .sidebar,
+    .filter-bar,
+    .btn-print,
+    .card-header,
+    .no-print {
+        display: none;
+    }
+
+    #cetak table {
+        min-width: 0;
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    #cetak th,
+    #cetak td {
+        padding: 0.5rem;
+        border: 1px solid #000000;
+        color: #000000;
+    }
+}

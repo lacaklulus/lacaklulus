@@ -1,0 +1,382 @@
+
+/* ==========================================
+   LACAKLULUS - DASHBOARD ALUMNI
+   TEMA NAVY
+========================================== */
+
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #f8f9fa;
+    color: #202124;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+}
+
+/* NAVBAR NAVY */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 65px;
+    padding: 1rem 2rem;
+    background-color: #16365d;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    flex-grow: 1;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar .user-info span {
+    color: #ffffff;
+}
+
+.hamburger {
+    display: none;
+    margin-right: 1rem;
+    padding: 0;
+    color: #ffffff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* TOMBOL KELUAR MERAH */
+.navbar .user-info a.btn-outline {
+    display: inline-block;
+    width: auto;
+    padding: 8px 16px;
+    border: 1px solid #FFFFFF;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    color: #16365d;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.navbar .user-info a.btn-outline:hover {
+    background-color: #16365d;
+    color: #FFFFFF;
+}
+
+/* LAYOUT DASHBOARD */
+.container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: relative;
+    z-index: 1000;
+    align-self: start;
+    height: fit-content;
+    padding: 1.5rem;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+}
+
+.menu-item {
+    display: block;
+    margin-bottom: 0.5rem;
+    padding: 0.8rem 1rem;
+    border-radius: 4px;
+    background-color: transparent;
+    color: #202124;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.menu-item:hover {
+    background-color: #e9f0f8;
+    color: #16365d;
+}
+
+/* SISTEM PERPINDAHAN TAB */
+.tab-content {
+    display: none;
+    width: 100%;
+}
+
+#tab-status:checked ~ .main-content #status,
+#tab-profil:checked ~ .main-content #profil,
+#tab-penelusuran:checked ~ .main-content #penelusuran {
+    display: block;
+}
+
+#tab-status:checked ~ .sidebar .menu-status,
+#tab-profil:checked ~ .sidebar .menu-profil,
+#tab-penelusuran:checked ~ .sidebar .menu-penelusuran {
+    background-color: #e9f0f8;
+    color: #16365d;
+    font-weight: 600;
+}
+
+/* KARTU */
+.card {
+    margin-bottom: 2rem;
+    padding: 2rem;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    margin: 0 0 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eeeeee;
+    color: #16365d;
+    font-size: 1.4rem;
+}
+
+/* FORMULIR */
+.form-group {
+    width: 100%;
+    margin-bottom: 1.5rem;
+}
+
+.form-group > label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #5f6368;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #202124;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+input[readonly] {
+    background-color: #f1f3f4;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #16365d;
+    box-shadow: 0 0 0 2px #e9f0f8;
+}
+
+/* TOMBOL UMUM NAVY */
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #16365d;
+    color: #ffffff;
+    font-family: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #102945;
+}
+
+/* SIMPAN PERUBAHAN DAN KIRIM DATA: HIJAU */
+#profil button.btn,
+#penelusuran button.btn {
+    background-color: #34a853;
+    color: #ffffff;
+}
+
+#profil button.btn:hover,
+#penelusuran button.btn:hover {
+    background-color: #218838;
+}
+
+/* PILIHAN KONDISI */
+.radio-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.radio-card {
+    display: block;
+    padding: 1rem;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #202124;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.radio-card:hover {
+    background-color: #f1f3f4;
+}
+
+/* KONDISI TERPILIH */
+#kondisi-bekerja:checked ~ .radio-group label[for="kondisi-bekerja"],
+#kondisi-kuliah:checked ~ .radio-group label[for="kondisi-kuliah"],
+#kondisi-wirausaha:checked ~ .radio-group label[for="kondisi-wirausaha"],
+#kondisi-mencari:checked ~ .radio-group label[for="kondisi-mencari"] {
+    background-color: #e9f0f8;
+    border-color: #16365d;
+    color: #16365d;
+    box-shadow: 0 0 0 1px #16365d;
+}
+
+/* KOTAK DETAIL */
+.detail-box {
+    display: none;
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    border: 1px solid #dadce0;
+    border-radius: 4px;
+    background-color: #f8f9fa;
+}
+
+.detail-box h4 {
+    margin: 0 0 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #dadce0;
+    color: #16365d;
+    font-size: 1.1rem;
+}
+
+/* TAMPILKAN DETAIL BERDASARKAN KONDISI */
+#kondisi-bekerja:checked ~ #box-bekerja,
+#kondisi-kuliah:checked ~ #box-kuliah,
+#kondisi-wirausaha:checked ~ #box-wirausaha {
+    display: block;
+}
+
+/* STATUS VERIFIKASI */
+#status .step.on {
+    background-color: #e9f0f8;
+    color: #16365d;
+}
+
+#status .btn {
+    width: auto;
+    color: #ffffff;
+}
+
+#status .info-list strong {
+    text-align: right;
+}
+
+/* OVERLAY SIDEBAR MOBILE */
+.sidebar-overlay {
+    display: none;
+}
+
+#sidebar-toggle:checked ~ .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* DESKTOP DAN TABLET */
+@media (min-width: 768px) {
+    .container {
+        grid-template-columns: 250px minmax(0, 1fr);
+    }
+}
+
+/* PONSEL */
+@media (max-width: 767px) {
+    .navbar {
+        min-height: 60px;
+        padding: 1rem;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .user-info span {
+        display: none;
+    }
+
+    .container {
+        display: block;
+        margin: 1rem auto;
+        padding: 0 0.5rem;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 60px;
+        left: -100%;
+        width: 250px;
+        height: calc(100vh - 60px);
+        padding-top: 1rem;
+        overflow-y: auto;
+        border-radius: 0;
+        box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+    }
+
+    #sidebar-toggle:checked ~ .container .sidebar {
+        left: 0;
+    }
+
+    .main-content {
+        margin-top: 1rem;
+    }
+
+    .card {
+        padding: 1.5rem 1rem;
+    }
+
+    .radio-group {
+        grid-template-columns: 1fr;
+    }
+}

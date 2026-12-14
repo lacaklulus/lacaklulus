@@ -1,0 +1,469 @@
+
+/* ==========================================
+   LACAKLULUS - DASHBOARD KEPALA SEKOLAH
+   TEMA HIJAU
+========================================== */
+
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #f1f3f4;
+    color: #202124;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.5;
+}
+
+/* NAVBAR HIJAU */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1001;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 65px;
+    padding: 1rem 2rem;
+    background-color: #34a853;
+    color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    flex-grow: 1;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar .user-info span {
+    color: #ffffff;
+}
+
+.hamburger {
+    display: none;
+    margin-right: 1rem;
+    color: #ffffff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* BADGE BACA SAJA */
+.read-only-badge {
+    margin-left: 1rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    background-color: #e6f4ea;
+    color: #1e8e3e;
+    font-size: 0.85rem;
+}
+
+/* TOMBOL KELUAR */
+.navbar .user-info a.btn-outline {
+    display: inline-block;
+    padding: 8px 16px;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #1e8e3e;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.navbar .user-info a.btn-outline:hover {
+    background-color: #1e8e3e;
+    color: #ffffff;
+}
+
+/* LAYOUT */
+.container {
+    position: relative;
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.main-content {
+    min-width: 0;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: relative;
+    z-index: 1000;
+    align-self: start;
+    height: fit-content;
+    padding: 1.5rem 0;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+}
+
+.menu-item {
+    display: block;
+    margin-bottom: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    border-left: 4px solid transparent;
+    color: #202124;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+    background-color: #e6f4ea;
+    border-left-color: #1e8e3e;
+    color: #1e8e3e;
+}
+
+/* PERPINDAHAN TAB */
+.tab-content {
+    display: none;
+    width: 100%;
+}
+
+#tab-statistik:checked ~ .main-content #statistik,
+#tab-laporan:checked ~ .main-content #laporan {
+    display: block;
+}
+
+#tab-statistik:checked ~ .sidebar .menu-statistik,
+#tab-laporan:checked ~ .sidebar .menu-laporan {
+    background-color: #e6f4ea;
+    border-left-color: #1e8e3e;
+    color: #1e8e3e;
+    font-weight: 700;
+}
+
+/* KARTU */
+.card {
+    margin-bottom: 2rem;
+    padding: 2rem;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.card-header {
+    margin: 0 0 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #eeeeee;
+    color: #1e8e3e;
+    font-size: 1.4rem;
+}
+
+/* TABEL */
+.table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 1rem;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    background-color: #e6f4ea;
+    color: #1e8e3e;
+    font-weight: 600;
+}
+
+tbody tr:hover {
+    background-color: #f6fbf7;
+}
+
+/* TOMBOL HIJAU */
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #34a853;
+    color: #ffffff;
+    font-family: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #1e8e3e;
+}
+
+.btn.btn-primary {
+    background-color: #34a853;
+    color: #ffffff;
+}
+
+.btn.btn-primary:hover {
+    background-color: #1e8e3e;
+}
+
+/* FILTER */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background-color: #f2faf4;
+}
+
+.filter-bar select {
+    flex: 1 1 150px;
+    min-width: 0;
+    padding: 0.6rem;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #202124;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.filter-bar select:focus {
+    outline: none;
+    border-color: #34a853;
+    box-shadow: 0 0 0 2px #e6f4ea;
+}
+
+/* GRID STATISTIK */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    padding: 1.5rem;
+    border-top: 4px solid #dddddd;
+    border-radius: 8px;
+    background-color: #ffffff;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.stat-card h3 {
+    margin: 0;
+    font-size: 2.5rem;
+    color: #202124;
+}
+
+.stat-card p {
+    margin: 0.5rem 0 0;
+    color: #5f6368;
+    font-weight: 500;
+}
+
+/* WARNA KATEGORI STATISTIK */
+.sc-kuliah {
+    border-top-color: #1a73e8;
+}
+
+.sc-kuliah h3 {
+    color: #1a73e8;
+}
+
+.sc-bekerja {
+    border-top-color: #34a853;
+}
+
+.sc-bekerja h3 {
+    color: #34a853;
+}
+
+.sc-wirausaha {
+    border-top-color: #fbbc04;
+}
+
+.sc-wirausaha h3 {
+    color: #b06000;
+}
+
+.sc-mencari {
+    border-top-color: #ea4335;
+}
+
+.sc-mencari h3 {
+    color: #ea4335;
+}
+
+/* KOP LAPORAN */
+.kop-surat {
+    display: none;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #000000;
+    text-align: center;
+}
+
+.kop-surat h2,
+.kop-surat h3,
+.kop-surat p {
+    margin: 0;
+    color: #000000;
+}
+
+/* OVERLAY SIDEBAR MOBILE */
+.sidebar-overlay {
+    display: none;
+}
+
+#sidebar-toggle:checked ~ .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* RESPONSIF MOBILE */
+@media (max-width: 767px) {
+    .navbar {
+        min-height: 65px;
+        padding: 1rem;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .user-info span,
+    .read-only-badge {
+        display: none;
+    }
+
+    .container {
+        display: block;
+        margin: 1rem auto;
+        padding: 0 0.5rem;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 65px;
+        left: -100%;
+        width: 250px;
+        height: calc(100vh - 65px);
+        overflow-y: auto;
+        padding-top: 1rem;
+        border-radius: 0;
+        box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+    }
+
+    #sidebar-toggle:checked ~ .container .sidebar {
+        left: 0;
+    }
+
+    .main-content {
+        margin-top: 1rem;
+    }
+
+    .card {
+        padding: 1.5rem 1rem;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-bar select,
+    .filter-bar button {
+        width: 100%;
+        flex: 0 1 auto;
+    }
+}
+
+/* CETAK LAPORAN */
+@media print {
+    @page {
+        margin: 12mm;
+    }
+
+    body {
+        background-color: #ffffff;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #laporan,
+    #laporan * {
+        visibility: visible;
+    }
+
+    #laporan {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: visible;
+        background-color: #ffffff;
+        box-shadow: none;
+    }
+
+    .kop-surat {
+        display: block;
+    }
+
+    .navbar,
+    .sidebar,
+    .filter-bar,
+    .card-header,
+    .no-print {
+        display: none;
+    }
+
+    #laporan table {
+        min-width: 0;
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    #laporan th,
+    #laporan td {
+        padding: 0.5rem;
+        border: 1px solid #000000;
+        color: #000000;
+    }
+}

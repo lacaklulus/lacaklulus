@@ -1,0 +1,565 @@
+
+/* ==========================================
+   LACAKLULUS - HALAMAN LOGIN
+   TEMA BIRU
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 15px;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    color: #202124;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* LATAR BELAKANG */
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.circle-one {
+    top: -180px;
+    left: -100px;
+    width: 450px;
+    height: 450px;
+    background-color: rgba(37,99,235,0.12);
+}
+
+.circle-two {
+    right: -120px;
+    bottom: -220px;
+    width: 500px;
+    height: 500px;
+    background-color: rgba(96,165,250,0.15);
+}
+
+/* KARTU LOGIN */
+.login-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px 38px 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 20px 60px rgba(30,64,175,0.12);
+    text-align: center;
+}
+
+.login-container.page-wide {
+    max-width: 560px;
+}
+
+/* LOGO */
+.logo-box {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: #ffffff;
+    font-size: 27px;
+    box-shadow: 0 8px 20px rgba(37,99,235,0.25);
+}
+
+.logo-title {
+    margin: 0;
+    color: #0f172a;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo-title span {
+    color: #2563eb;
+}
+
+.logo-subtitle {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* PESAN SELAMAT DATANG */
+.welcome {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.welcome h2 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.welcome p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* FORMULIR */
+.form-group {
+    margin-bottom: 19px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.8rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+
+/* INPUT LOGIN DENGAN IKON */
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 50px;
+    padding: 0 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-wrapper:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+.input-wrapper > i {
+    margin-right: 12px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+.input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.input-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+/* TOMBOL LIHAT PASSWORD */
+.input-wrapper .pw-toggle {
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* INGAT SAYA DAN LUPA PASSWORD */
+.password-utils {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 24px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #475569;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.remember-me input {
+    accent-color: #2563eb;
+}
+
+.password-utils a,
+.forgot-link {
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.password-utils a:hover,
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* TOMBOL LOGIN */
+.btn-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 50px;
+    padding: 0.85rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 7px 17px rgba(37,99,235,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-login:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 23px rgba(37,99,235,0.3);
+}
+
+/* TOMBOL UMUM HALAMAN AKUN */
+.login-container .btn {
+    display: inline-block;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-family: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.login-container .btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* PEMBATAS */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 27px 0;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #e2e8f0;
+}
+
+/* REGISTRASI */
+.register-box {
+    color: #64748b;
+    font-size: 13px;
+    text-align: center;
+}
+
+.register-box a,
+.register-link {
+    margin-left: 3px;
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.register-box a:hover,
+.register-link:hover {
+    text-decoration: underline;
+}
+
+/* INFORMASI SISTEM */
+.mockup-notice {
+    margin-top: 25px;
+    padding: 15px;
+    border: 1px solid #bfdbfe;
+    border-radius: 11px;
+    background-color: #eff6ff;
+    color: #1e40af;
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.notice-title {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mockup-notice p {
+    margin: 6px 0 0;
+}
+
+.role-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.role {
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.role.alumni {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.role.admin {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.role.kepsek {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* NOTIFIKASI LOGIN */
+.login-container .alert {
+    align-items: center;
+    margin-bottom: 18px;
+    padding: 12px;
+    border-radius: 9px;
+    font-size: 12px;
+}
+
+.login-container .alert .x {
+    margin-left: auto;
+    font-size: 20px;
+}
+
+/* FOOTER */
+.page-footer {
+    margin-top: 28px;
+    color: #94a3b8;
+    font-size: 11px;
+    text-align: center;
+}
+
+.page-footer span {
+    margin: 0 5px;
+}
+
+/* RESPONSIF */
+@media (max-width: 480px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    .login-container {
+        padding: 32px 23px 25px;
+        border-radius: 17px;
+    }
+
+    .logo-title {
+        font-size: 27px;
+    }
+
+    .welcome h2 {
+        font-size: 20px;
+    }
+
+    .password-utils {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* ==========================================
+   LOGIN ADMIN BKK - TEMA KUNING
+========================================== */
+
+/* TOMBOL MENUJU LOGIN ADMIN */
+.admin-login-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 13px 16px;
+
+    border: 1px solid #d69e00;
+    border-radius: 10px;
+
+    background-color: #fff8df;
+    color: #795700;
+
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: background-color 0.2s;
+}
+
+.admin-login-link:hover {
+    background-color: #fbbc04;
+    color: #202124;
+}
+
+/* TOMBOL LIHAT PASSWORD */
+.input-wrapper .login-eye-button,
+.input-wrapper .admin-eye-button {
+    flex-shrink: 0;
+    padding: 5px;
+
+    border: none;
+    background: transparent;
+
+    color: #64748b;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* LATAR LOGIN ADMIN */
+body.admin-login-page {
+    background: linear-gradient(
+        135deg,
+        #fff9e9,
+        #ffe69b
+    );
+}
+
+/* KARTU LOGIN ADMIN */
+.admin-login-page .login-container {
+    border-color: #f3d57e;
+
+    box-shadow:
+        0 20px 60px rgba(126, 87, 0, 0.15);
+}
+
+/* LOGO ADMIN */
+.admin-login-page .logo-icon {
+    background: linear-gradient(
+        135deg,
+        #fbbc04,
+        #d99a00
+    );
+
+    color: #202124;
+
+    box-shadow:
+        0 8px 20px rgba(180, 120, 0, 0.22);
+}
+
+.admin-login-page .logo-title span {
+    color: #b77900;
+}
+
+/* INPUT AKTIF */
+.admin-login-page .input-wrapper:focus-within {
+    border-color: #d99a00;
+
+    box-shadow:
+        0 0 0 3px rgba(251, 188, 4, 0.18);
+}
+
+/* INGAT SAYA */
+.admin-login-page .remember-me input {
+    accent-color: #d99a00;
+}
+
+/* LINK LUPA PASSWORD */
+.admin-login-page .password-utils a {
+    color: #795700;
+}
+
+/* TOMBOL MASUK ADMIN */
+.admin-login-page .btn-login {
+    background: #fbbc04;
+    color: #202124;
+
+    box-shadow:
+        0 7px 17px rgba(190, 140, 0, 0.22);
+}
+
+.admin-login-page .btn-login:hover {
+    background: #e3a800;
+
+    box-shadow:
+        0 10px 23px rgba(190, 140, 0, 0.3);
+}
+
+/* KEMBALI KE LOGIN UTAMA */
+.admin-login-page .register-box .back-login-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px;
+
+    color: #795700;
+    text-decoration: none;
+}
+
+.admin-login-page .register-box .back-login-link:hover {
+    text-decoration: underline;
+}
